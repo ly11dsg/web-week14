@@ -15,9 +15,10 @@ python server.py
 
 终端打印网址后，在 Chrome 打开 [http://localhost:8000/](http://localhost:8000/)。需要保留终端窗口，结束时按 `Ctrl+C`。Windows 上也可以用 `py -3 server.py`。如果 8000 端口已被占用，运行 `python server.py --port 8001`，并在浏览器里打开 `http://localhost:8001/`。
 
-留言服务只监听本机，使用 Python 标准库，无需额外安装依赖。当前使用独立的本机留言服务，默认 `BOOK_ID` 为 `song-junwei`。运行目录里的 `messages-song-junwei.json` 会在第一次发布留言后建立，负责保留留言和下一个编号。GitHub Pages 上可以查看三个页面，留言的发布和修改在本机演示。
+留言服务只监听本机，使用 Python 标准库，无需额外安装依赖。GitHub Pages 上可以查看三个页面，留言的发布和修改在本机演示。
 
-如果使用课程公告里的 `config.json`，应保留原服务器地址和公开密钥，只把 `BOOK_ID` 改成自己的标签，并把配置放在本地留言板旁边。课程配置和接口规格目前未提供，本项目仅验证了本机服务。真实配置、密钥和本机留言数据应留在电脑上。
+- **课程接口**。从课程公告附件解压 `config.json`，放在 `guestbook.html` 旁边。保留原有的 `API_BASE_URL` 和 `API_PUBLIC_KEY`，只把 `BOOK_ID` 改成 `song-junwei`。重新启动后，终端显示「课程接口模式」。真实配置和密钥只留在本机。
+- **本机练习**。没有课程配置时，运行同样的命令会进入本机留言模式。运行目录里的 `messages-song-junwei.json` 会在首次发布后建立，保留留言和下一个编号。报告截图来自这个模式。课程接口的请求格式按第 13 周示例实现，实际连通性需要用课堂发放的公开密钥确认。[第 13 周留言板示例](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week13_guestbook_crud/examples/day2/web-week13)
 
 ## 主要功能
 

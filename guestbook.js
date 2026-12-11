@@ -45,6 +45,7 @@ function startBoard() {
     editingId = entry?.id ?? null;
     document.querySelector('#form-title').textContent = entry ? '修改留言 #' + entry.id : '写留言';
     author.value = entry?.author ?? author.defaultValue;
+    author.readOnly = Boolean(entry);
     content.value = entry?.content ?? '';
     save.textContent = entry ? '保存修改' : '发布留言';
     cancel.hidden = !entry;
@@ -56,7 +57,7 @@ function startBoard() {
     item.className = 'entry';
     const meta = document.createElement('p');
     meta.className = 'entry-meta';
-    meta.textContent = '#' + entry.id + ' · ' + entry.author + ' · ' + entry.time;
+    meta.textContent = '#' + entry.id + ' · ' + entry.author + (entry.time ? ' · ' + entry.time : '');
     const body = document.createElement('p');
     body.textContent = entry.content;
     item.append(meta, body);
