@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>首页 | song junwei 的个人网站</title>
+  <link rel="icon" href="data:,">
+  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <a class="site-name" href="index.html">我的小网站</a>
+      <button type="button" id="menu-button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav id="site-nav" aria-label="网站导航">
+        <a href="index.html" aria-current="page">首页</a>
+        <a href="about.html">个人介绍</a>
+        <a href="guestbook.html">留言板</a>
+      </nav>
+      <button type="button" id="theme-button" aria-pressed="false">深色模式</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>欢迎来到我的个人网站</h1>
+    <p id="greeting" aria-live="polite">你好，欢迎来看看我的网页！</p>
+    <p>我是 song junwei，来自中国，现在在韩国留学。这个小网站放了我的个人介绍，也留了一个地方给大家写留言。</p>
+    <section class="home-controls" aria-label="首页互动">
+      <p><button type="button" id="change-greeting">更换问候语</button></p>
+      <p>点击次数：<strong id="click-count" aria-live="polite">0</strong></p>
+      <p><button type="button" id="count-button">点我计数</button></p>
+    </section>
+  </main>
+  <footer class="wrap">song junwei · 网页编程课程作业</footer>
+</body>
+</html>

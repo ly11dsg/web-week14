@@ -1,0 +1,6 @@
+config.json
+.env
+.env.*
+messages-*.json
+messages-*.tmp
+__pycache__/
