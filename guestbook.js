@@ -1,11 +1,48 @@
 const board = document.querySelector('#board');
 const onlineNote = document.querySelector('#online-note');
+const useServer = location.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(location.hostname);
+const browserBoardKey = 'web-week14-browser-messages';
 
-if (location.protocol !== 'http:' || !['localhost', '127.0.0.1'].includes(location.hostname)) {
-  onlineNote.hidden = false;
-} else {
-  board.hidden = false;
-  startBoard();
+onlineNote.hidden = useServer;
+board.hidden = false;
+startBoard();
+
+function browserRequest(method, { id, body }) {
+  function changeBoard() {
+    let data;
+    try {
+      data = JSON.parse(localStorage.getItem(browserBoardKey)) ?? { nextId: 1, messages: [] };
+    } catch {
+      throw new Error('无法读取浏览器中的留言，请检查网站的存储权限。');
+    }
+    if (method === 'GET') {
+      const entries = id === undefined ? data.messages : data.messages.filter(entry => entry.id === Number(id));
+      return entries.map(entry => ({ ...entry, editable: true }));
+    }
+
+    let entryId = body.id;
+    if (method === 'POST') {
+      entryId = data.nextId++;
+      data.messages.unshift({ id: entryId, author: body.author, content: body.content,
+        time: new Date().toLocaleString('zh-CN', { hour12: false }) });
+    } else {
+      const index = data.messages.findIndex(entry => entry.id === entryId);
+      if (index === -1) throw new Error('找不到这条留言，请刷新列表后再试。');
+      if (method === 'PUT') data.messages[index].content = body.content;
+      if (method === 'DELETE') data.messages.splice(index, 1);
+    }
+    try {
+      localStorage.setItem(browserBoardKey, JSON.stringify(data));
+    } catch {
+      throw new Error('浏览器无法保存留言，请检查网站的存储权限或可用空间。');
+    }
+    return { id: entryId };
+  }
+
+  if (method !== 'GET' && navigator.locks) {
+    return navigator.locks.request(browserBoardKey, changeBoard);
+  }
+  return changeBoard();
 }
 
 function startBoard() {
@@ -21,13 +58,14 @@ function startBoard() {
   let editingId = null;
   let listRequest = 0;
 
-  let client = localStorage.getItem('week14-board-client');
-  if (!client) {
-    client = crypto.randomUUID();
-    localStorage.setItem('week14-board-client', client);
-  }
-
   async function request(method = 'GET', options = {}) {
+    if (!useServer) return browserRequest(method, options);
+
+    let client = localStorage.getItem('week14-board-client');
+    if (!client) {
+      client = crypto.randomUUID();
+      localStorage.setItem('week14-board-client', client);
+    }
     const { id, body } = options;
     const path = id === undefined ? '/api/messages' : '/api/messages?id=' + encodeURIComponent(id);
     const headers = { 'X-Board-Client': client };
